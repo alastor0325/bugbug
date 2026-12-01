@@ -40,12 +40,18 @@ def require_state(state: TriageState | None) -> TriageState:
 
 CLOSED_STATUSES = frozenset({"RESOLVED", "VERIFIED", "CLOSED"})
 SECURITY_KEYWORD_PREFIXES = ("sec-", "csectype-", "security")
+# The security team adds this tag to a bug it returns as not a security bug. It cancels
+# the `csectype-` keyword the bug keeps, not a rating or a `security` keyword.
+NOT_SECURITY_WHITEBOARD_TAG = "[nosec]"
+NOSEC_SECURITY_KEYWORD_PREFIXES = ("sec-", "security")
 
 
 def is_security(bug: dict) -> bool:
+    prefixes = SECURITY_KEYWORD_PREFIXES
+    if NOT_SECURITY_WHITEBOARD_TAG in (bug.get("whiteboard") or ""):
+        prefixes = NOSEC_SECURITY_KEYWORD_PREFIXES
     return any(
-        isinstance(k, str) and k.startswith(SECURITY_KEYWORD_PREFIXES)
-        for k in bug.get("keywords") or ()
+        isinstance(k, str) and k.startswith(prefixes) for k in bug.get("keywords") or ()
     )
 
 

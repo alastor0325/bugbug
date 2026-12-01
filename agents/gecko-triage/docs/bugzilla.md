@@ -21,7 +21,8 @@ any model turn, when any of these is true:
 - the bug is a meta bug (the `meta` keyword, or a meta summary);
 - the bug is resolved;
 - the bug is restricted (it is in a security or other group);
-- the bug has a security keyword (`sec-*`, `csectype-*` or `security*`);
+- the bug has a security keyword (`sec-*`, `csectype-*` or `security*`). A `csectype-*`
+  keyword does not count when the whiteboard has `[nosec]`;
 - the whiteboard contains `[gecko-triage:skip]`;
 - Mozilla staff who are not QA filed it and the severity is already set;
 - the bug is assigned to a person, who owns it;

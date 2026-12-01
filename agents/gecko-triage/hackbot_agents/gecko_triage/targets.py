@@ -33,7 +33,9 @@ from .config import SCOPE_KEYS
 from .preflight import CLOSED_STATUSES, is_meta, is_security
 
 LINK_FIELDS = ("regressed_by", "see_also")
-TARGET_FIELDS = "id,summary,groups,component,product,status,resolution,keywords"
+TARGET_FIELDS = (
+    "id,summary,groups,component,product,status,resolution,keywords,whiteboard"
+)
 FETCH_TIMEOUT = 60
 
 

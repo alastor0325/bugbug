@@ -58,12 +58,25 @@ def test_one_fetch_reads_the_dupe_target_and_the_regressors():
 
 
 def test_the_fetch_asks_for_the_fields_the_check_reads():
-    for name in ("groups", "component", "product", "status", "resolution", "keywords"):
+    for name in (
+        "groups",
+        "component",
+        "product",
+        "status",
+        "resolution",
+        "keywords",
+        "whiteboard",
+    ):
         assert name in TARGET_FIELDS.split(","), name
 
 
 def test_a_public_open_team_target_keeps_the_meta_write():
     assert screen_writes(_actions(), BUG, {DUPE: _target()}) == []
+
+
+def test_a_nosec_target_keeps_the_meta_write():
+    target = _target(keywords=["csectype-dos"], whiteboard="[nosec]")
+    assert screen_writes(_actions(), BUG, {DUPE: target}) == []
 
 
 @pytest.mark.parametrize(

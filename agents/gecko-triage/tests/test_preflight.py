@@ -82,6 +82,16 @@ def test_a_public_security_bug_is_skipped(bug_new, comments_new):
         assert skip_reason(_state(bug, comments_new)) is None, keywords
 
 
+def test_a_security_bug_returned_with_nosec_is_triaged(bug_new, comments_new):
+    bug = dict(bug_new, keywords=["csectype-dos"], whiteboard="[deduped][nosec]")
+    assert skip_reason(_state(bug, comments_new)) is None
+    for keywords in (["csectype-dos", "sec-high"], ["security"]):
+        rated = dict(bug, keywords=keywords)
+        assert skip_reason(_state(rated, comments_new)) == "security bug", keywords
+    bug = dict(bug, groups=["core-security"])
+    assert "restricted" in skip_reason(_state(bug, comments_new))
+
+
 def test_opted_out_whiteboard(bug_new, comments_new):
     bug = dict(bug_new, whiteboard=f"[foo]{TERMS.whiteboard.skip}")
     assert TERMS.whiteboard.skip in skip_reason(_state(bug, comments_new))
