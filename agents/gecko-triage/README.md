@@ -37,7 +37,7 @@ vouches for unattended apply, so a person always applies its actions.
 | `teams/<team>/team.toml`               | The team's components, capture steps and needinfo experts         |
 | `teams/<team>/rules/`                  | The team's rules: bug types, diagnostics, comment, S/P, meta bugs |
 | `shared/bugzilla.toml`                 | Bugzilla keywords and fields, and the agent's whiteboard tags     |
-| `shared/people.toml`                   | How to tell Mozilla staff and QA apart                            |
+| `shared/people.toml`                   | How to tell Mozilla staff and QA apart, and the tooling owner     |
 | `shared/limits.toml`                   | The step limit of each session and the cost limit of a run        |
 
 Paths under `teams/` and `shared/` are relative to `hackbot_agents/gecko_triage/`.
@@ -308,6 +308,11 @@ Firefox Profiler. In the image, `~/.mozbuild/bin` comes last on `PATH`, so the p
 tools above stay in use. A failed bootstrap does not fail the run; the agent then
 reports the profiles as unread. A `mozconfig` that the bootstrap writes is removed.
 
+When one of our tools fails in a run, the plan lists it in `tool_failures`. The run then
+adds a needinfo on the `tooling_owner` in `shared/people.toml` to the update that goes
+with its comment, so a person checks the tools. The comment does not name the tools. With no
+`tooling_owner`, it asks nobody.
+
 `hackbot_agents/gecko_triage/shared/limits.toml` sets the step limit and the effort of the
 main agent and of each subagent, and the cost limit of a run. The sessions that analyze
 the bug use `high`; the main session and the search sessions use `medium`. A limit stops
@@ -399,7 +404,7 @@ stays out of the repo, because the alias account is temporary.
 `wrong_component`, `incomplete`, `stalled`, `watching`, or `skipped` from the
 preflight; an analyzed or needs-info run that records no action is `watching`, and
 a close, a move or `stalled` with no action fails the run, unless it planned a
-close that `close_verifier` refuted, which makes it `watching`), `asked`, `unread`, `severity`, `priority`, `needinfo`, `meta_bug`,
+close that `close_verifier` refuted, which makes it `watching`), `asked`, `unread`, `tool_failures`, `severity`, `priority`, `needinfo`, `meta_bug`,
 `duplicate_of`, `issue_type`, `issue_type_note`, `issue_type_warning`,
 `close_verification`, `close_warning`, `needinfo_warning`, `restricted_warning`,
 `fix_tags`, `auto_apply`, `agent_version`, `steps` and `limit_hits`. `actions` carries the recorded comment and field

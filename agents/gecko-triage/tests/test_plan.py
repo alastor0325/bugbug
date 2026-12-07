@@ -531,3 +531,11 @@ def test_a_refused_close_or_a_late_verifier_warns_and_withholds_consent():
         assert warning is not None, store
         assert not may_apply_unattended([COMMENT], plan, None, warning)
     assert close_mismatch(plan, [COMMENT], CloseVerdicts()) is None
+
+
+def test_parse_plan_reads_the_tool_failures():
+    plan = parse_plan(
+        _block('{"decision": "analyzed", "tool_failures": "ffmpeg missing"}')
+    )
+    assert plan.tool_failures == ["ffmpeg missing"]
+    assert parse_plan(_block('{"decision": "analyzed"}')).tool_failures is None

@@ -85,12 +85,16 @@ screenshots and videos", "Crash ids" and "Test and CI failures", and the team's
 sufficient.
 
 **Artifact analysis is blocking.** If an artifact the conclusion depends on cannot be read
-because of our tooling, say so plainly in the comment and in the plan's `unread` list,
-and do not present the analysis as complete. Never turn our tooling gap into a reporter
-ask: asking someone to re-capture a good profile because our reader is stale wastes a
-round trip. We cannot read a log that the reporter sent privately to the team. Put it in
-the `unread` list for that reason. "Unread attachments" in `diagnostics.md` says when an
-attachment is unread.
+because of our tooling, put it in the plan's `unread` list and do not present the
+analysis as complete. The comment never names our tools and never says that a tool could
+not read something; it gives only what the run found. Never turn our tooling gap into a
+reporter ask: asking someone to re-capture a good profile because our reader is stale
+wastes a round trip. We cannot read a log that the reporter sent privately to the team.
+Put it in the `unread` list for that reason. "Unread attachments" in `diagnostics.md` says
+when an attachment is unread. When one of our tools fails, for example it refuses an
+input, crashes, is missing or times out, list each failure in the plan's `tool_failures`.
+Also list each failure that a subagent reports. The run itself then adds a needinfo on
+the agent's tooling owner to check the tools. Do not set that needinfo yourself.
 
 **Triage scope limit.** Do not read source files, trace call stacks or reason about fix
 approaches yourself; `bug_investigator` does that, before "Analyzed" and before an ask.

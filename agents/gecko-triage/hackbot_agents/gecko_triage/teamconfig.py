@@ -73,6 +73,9 @@ class People(_Strict):
     qa_name_markers: tuple[StrictStr, ...]
     # Lower-cased QA logins the name markers miss.
     qa_accounts: Logins = frozenset()
+    # The person to ask when a run's plan lists a failure of our own tools. None asks
+    # nobody.
+    tooling_owner: Email | None = None
 
 
 class CommentBlocks(_Strict):

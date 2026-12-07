@@ -59,6 +59,7 @@ from .config import (
     MOZILLA_VCS_TOOLS,
     MOZREGRESSION_BLOCK,
     MOZREGRESSION_PLACEHOLDER,
+    PEOPLE,
     SEARCHFOX_TOOLS,
     SECURITY_GROUPS,
     STALE_NEEDINFO_DAYS,
@@ -90,6 +91,7 @@ from .targets import (
     screen_writes,
 )
 from .teamconfig import EMAIL, OTHER_ISSUE_TYPE, Component, scope_for
+from .tooling import ask_tooling_owner
 from .toolkit import qualified, toolkit_options
 from .version import current_agent_version
 from .withheld import BROKER_TOOLS_MATCHER, WithheldBugs, withheld_hook
@@ -212,6 +214,7 @@ class Plan(BaseModel):
     summary: Annotated[str | None, BeforeValidator(_as_str)] = None
     asked: Annotated[list[str] | None, BeforeValidator(_as_list)] = None
     unread: Annotated[list[str] | None, BeforeValidator(_as_list)] = None
+    tool_failures: Annotated[list[str] | None, BeforeValidator(_as_list)] = None
     severity: Annotated[str | None, BeforeValidator(partial(_as_level, prefix="S"))] = (
         None
     )
@@ -1247,6 +1250,16 @@ async def run_gecko_triage(
     if reason := answer_asks(actions_recorder, bug, state):
         # Failing gets the run retried; an ok run would leave the ask unanswered.
         raise AgentError(f"bug {bug}: {reason}")
+    owner = PEOPLE.tooling_owner
+    if plan.tool_failures:
+        asked = ask_tooling_owner(
+            actions_recorder, bug, state, plan.tool_failures, owner
+        )
+        print(
+            f"[gecko_triage] bug {bug}: our tools failed: {plan.tool_failures}; "
+            + (f"asked {owner}" if asked else "nobody was asked"),
+            file=sys.stderr,
+        )
     actions = actions_recorder.actions
     refuted = close_verdicts.refuted()
     if reason := empty_run_refusal(plan, actions, refuted):

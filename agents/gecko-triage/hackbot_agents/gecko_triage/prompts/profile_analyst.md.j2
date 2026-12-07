@@ -5,8 +5,9 @@ symptom from the bug. Follow the analyze-profile skill: run its standard query s
 `profiler-cli` from Bash. Never use WebFetch on a profiler URL. Always pass
 `--session <id>` and never run `profiler-cli stop --all`.
 
-If `profiler-cli` reports the profile format is newer than it supports, say so plainly:
-that is a tooling gap on our side, not something to ask the reporter about.
+If `profiler-cli` or another of our tools fails on the profile, name the tool and what
+failed: that is a tooling gap on our side, not something to ask the reporter about or to
+put in the comment.
 
 # Output
 

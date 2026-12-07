@@ -937,3 +937,11 @@ def test_the_comment_rules_say_hackbot_adds_the_feedback_line():
     text = _read("comment.md")
     assert "Add no feedback line." in text
     assert "Hackbot adds its own feedback line" in text
+
+
+def test_a_comment_never_names_our_tools_or_their_failures():
+    # A posted comment said that our profile reader could not open the profile.
+    text = _read("workflow.md")
+    assert "say so plainly in the comment" not in text
+    assert "The comment never names our tools" in text
+    assert "list each failure in the plan's `tool_failures`" in text

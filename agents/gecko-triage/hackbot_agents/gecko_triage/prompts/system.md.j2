@@ -124,6 +124,7 @@ End your final message with a fenced ```json block, exactly these keys:
   "summary": "one line on what the bug is and what you did",
   "asked": ["profile", "about:support"],
   "unread": [],
+  "tool_failures": [],
   "severity": "S3 or null",
   "priority": "P2 or null",
   "needinfo": ["reporter@example.com"],
@@ -135,4 +136,4 @@ End your final message with a fenced ```json block, exactly these keys:
 }
 ```
 
-`product` and `component` are the bug's, copied verbatim from Bugzilla. `decision` follows "The decision" in `workflow.md`. `asked` lists the data you asked anybody for, in two or three words per item. `unread` lists the artifacts you could not read, and why, in two or three words. `severity` and `priority` are what you recorded, or null. `issue_type` and `issue_type_note` follow step 3 in `workflow.md`. A value that is not in Issue types is dropped, and the findings say why in `issue_type_warning`. A close needs the matching decision: `invalid` for INVALID or WONTFIX, `duplicate` for DUPLICATE with `duplicate_of` equal to `dupe_of`, and `incomplete` for INCOMPLETE. Any other pair, and RESOLVED FIXED, waits for a person.
+`product` and `component` are the bug's, copied verbatim from Bugzilla. `decision` follows "The decision" in `workflow.md`. `asked` lists the data you asked anybody for, in two or three words per item. `unread` lists the artifacts you could not read, and why, in two or three words. `tool_failures` lists each failure of our tools, in a few words: the tool, and what failed. `severity` and `priority` are what you recorded, or null. `issue_type` and `issue_type_note` follow step 3 in `workflow.md`. A value that is not in Issue types is dropped, and the findings say why in `issue_type_warning`. A close needs the matching decision: `invalid` for INVALID or WONTFIX, `duplicate` for DUPLICATE with `duplicate_of` equal to `dupe_of`, and `incomplete` for INCOMPLETE. Any other pair, and RESOLVED FIXED, waits for a person.
