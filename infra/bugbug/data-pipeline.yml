@@ -199,7 +199,7 @@ tasks:
         - bugs-retrieval
       payload:
         maxRunTime: 86400
-        image: mozilla/bugbug-perf-commit-risk:${version}
+        image: mozilla/bugbug-nn:${version}
         command:
           - bugbug-data-bug-embeddings
           # Leaves time to read the bugs and write the archive within
@@ -925,7 +925,7 @@ tasks:
         - bug-embeddings
       payload:
         maxRunTime: 25200
-        image: mozilla/bugbug-perf-commit-risk:${version}
+        image: mozilla/bugbug-nn:${version}
         command:
           - bugbug-train
           - component
@@ -1857,7 +1857,7 @@ tasks:
         - bug-embeddings
       payload:
         maxRunTime: 25200
-        image: mozilla/bugbug-perf-commit-risk:${version}
+        image: mozilla/bugbug-nn:${version}
         command:
           - bugbug-train
           - fenixcomponent
