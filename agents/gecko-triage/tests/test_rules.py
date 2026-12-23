@@ -620,6 +620,7 @@ KEY_PHRASES = (
         "of that change, found as the commit author paragraph above says",
     ),
     ("workflow.md", "facts are missing that only the reporter can give"),
+    ("workflow.md", "Add a meta bug only when its scope fits what the bug shows"),
 )
 
 

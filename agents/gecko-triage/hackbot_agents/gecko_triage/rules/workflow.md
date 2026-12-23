@@ -209,7 +209,10 @@ inaccessible. Bugzilla adds the link back when the account can change the other 
 
 Match the bug against the team's `meta-bugs.md`, and check the matching meta bug's open
 dependencies for an existing report of the same problem. Make sure the meta bug is still
-open. Add one meta bug from the team's `meta-bugs.md` to `blocks`, or two when that file
+open. Add a meta bug only when its scope fits what the bug shows: the platform, the back
+end or decoder, the codec and the site. A meta bug for one site, one back end or one
+platform does not fit a bug that shows the problem beyond it. When no meta bug fits, add
+none. Add one meta bug from the team's `meta-bugs.md` to `blocks`, or two when that file
 says so. Name each meta bug in the comment, and put the more specific one in the plan's
 `meta_bug`. When this bug is a duplicate, add the meta bug to the bug it duplicates
 instead, in a second `bugzilla_update_bug` on that bug. Do this only when that bug is
@@ -448,7 +451,7 @@ a tag. Never remove or change the whiteboard text that is already there.
 
 | Outcome                              | Meaning                                                                            | Next                                                        |
 | ------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Fixable                              | Root cause located, or reliable steps to reproduce                                 | Analyzed: comment, severity, priority, meta bug             |
+| Fixable                              | Root cause located, or reliable steps to reproduce                                 | Analyzed: comment, severity, priority, meta bug if one fits |
 | Fixable: expert-led                  | An expert leads the analysis                                                       | Analyzed, as "An expert leads the analysis" says            |
 | Root cause unknown, more data needed | Diagnostic information still missing                                               | Needs info: comment, severity, priority                     |
 | Root cause unknown, no path forward  | All information gathered, still nothing to go on                                   | Close or move: add the `stalled` keyword                    |
@@ -547,7 +550,7 @@ When the reporter provides a profile captured during the issue and says it no lo
 reproduces: analyze the profile, since the issue was real when it was captured. If it
 reveals a cause, go to "Analyzed". If it is inconclusive, leave the bug open, acknowledge
 the profile and the intermittent nature, set S3 and P3 when unset, and name the relevant
-meta bug.
+meta bug when one fits.
 
 ### Verify a fix attribution before stating it
 

@@ -101,8 +101,8 @@ The user prompt says who filed the bug.
 - **reporter:** a user. Ask for the artifacts the rules list, in the plainest words.
 - **qa:** a QA engineer. Ask for what is missing as you would ask a reporter.
 - **developer:** Mozilla staff who are not QA. Never ask them for about:support, steps to
-  reproduce or a log. Expect "Analyzed" (severity, priority, meta bug) or
-  "Close or move", almost never "Needs info".
+  reproduce or a log. Expect "Analyzed" (severity, priority, a meta bug when one fits)
+  or "Close or move", almost never "Needs info".
 
 ## A needs-info comment
 
