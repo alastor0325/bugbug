@@ -131,9 +131,12 @@ result, a bot's regression note or a developer's statement names. Bots such as C
 and BugBot write regression notes. Set `regressed_by` only to a known regressor. Never
 set it from code reading or timing alone. When only your evidence points at a change,
 write "the probable cause" in the comment, and add the bug of that change to `see_also`.
-Also add a fixed bug to `see_also` when it probably has the same cause but you cannot
-confirm it. Read each such bug with `get_bugs` first, and never add a bug that it lists
-as inaccessible. Never guess a regressor id.
+Your evidence must tie the change to this bug: a log line, a stack, a test result or the
+code path of the report. Also add a fixed bug to `see_also` when it shows the same cause:
+the same crash signature, the same code path in a log or profile, or the same hardware,
+driver and symptom. The timing of a change, or a change in the same area, is not enough
+for either link. Read each such bug with `get_bugs` first, and never add a bug that it
+lists as inaccessible. Never guess a regressor id.
 
 When two changes could be the regressor, pick the one that first shipped the behavior:
 its landing version must not be later than the first version that shows the bug.
@@ -196,9 +199,11 @@ to `see_also`.
 
 **A related bug.** Add a bug to `see_also` when it is related to this bug but is not a
 duplicate. An example is the earlier bug in a cluster of reports. Another example is a bug
-with the same cause in another component. Give its bug id. Never add a meta bug, and never
-add a bug that `get_bugs` lists as inaccessible. Bugzilla adds the link back when the
-account can change the other bug.
+with the same cause in another component. A bug that this bug names as the same situation,
+for example "as in bug 2084563" in a comment, is related. A bug with only the same site,
+the same vendor or a similar symptom and no shared cause is not related: do not add it.
+Give its bug id. Never add a meta bug, and never add a bug that `get_bugs` lists as
+inaccessible. Bugzilla adds the link back when the account can change the other bug.
 
 ### Step 4b: meta bugs
 

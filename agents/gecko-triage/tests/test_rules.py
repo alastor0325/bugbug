@@ -285,7 +285,7 @@ KEY_PHRASES = (
     ),
     (
         "workflow.md",
-        "Also add a fixed bug to `see_also` when it probably has the same cause but you",
+        "Also add a fixed bug to `see_also` when it shows the same cause:",
     ),
     (
         "workflow.md",
@@ -605,6 +605,14 @@ KEY_PHRASES = (
         "If that assignee has an @mozilla.com email, needinfo that email in place of "
         "the commit email.",
     ),
+    # Links, needinfos and meta bugs, from the attribute audit.
+    (
+        "workflow.md",
+        "The timing of a change, or a change in the same area, is not enough for "
+        "either link.",
+    ),
+    ("workflow.md", "A bug that this bug names as the same situation"),
+    ("workflow.md", "and no shared cause is not related: do not add it."),
 )
 
 
@@ -620,6 +628,14 @@ def test_each_rule_is_stated_once(where, phrase):
     if where in RULE_TEXTS:
         also = [w for w in RULE_TEXTS if w != where and phrase in _text_of(w)]
         assert not also, f"{phrase!r} is also in {also}"
+
+
+def test_a_same_cause_link_needs_a_shown_cause():
+    workflow = _flat((RULES_DIR / "workflow.md").read_text())
+    assert "when it probably has the same cause but you cannot confirm it" not in (
+        workflow
+    )
+    assert "same-cause fixed bug that is not confirmed" not in _flat(PROMPT.read_text())
 
 
 # --- the rendered prompt ----------------------------------------------------- #
