@@ -613,6 +613,12 @@ KEY_PHRASES = (
     ),
     ("workflow.md", "A bug that this bug names as the same situation"),
     ("workflow.md", "and no shared cause is not related: do not add it."),
+    ("workflow.md", "where the bug data shows it, says that they are away"),
+    (
+        "workflow.md",
+        "When the comment names a change as the probable cause, needinfo the author "
+        "of that change, found as the commit author paragraph above says",
+    ),
 )
 
 

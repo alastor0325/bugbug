@@ -272,7 +272,10 @@ for it yet.
 
 Needinfo the reporter and the other people who confirmed the problem in the comments.
 Needinfo at most three people, and nobody who already has an open needinfo. The
-`needinfo` flag needs the full email address.
+`needinfo` flag needs the full email address. Never needinfo a person whose Bugzilla name,
+where the bug data shows it, says that they are away, for example "away until", "PTO",
+"on leave" or "not reading bugmail". Ask the next person that this section allows, or
+nobody.
 
 When someone already works on the bug, needinfo nobody to confirm or to take it. A
 developer works on it when they wrote that a fix is in progress, or when they attached a
@@ -319,7 +322,9 @@ list exactly. Never choose an expert by yourself. Ask the expert politely in the
 and say what you want them to look at.
 
 **No matching expert.** An analyzed bug can need a decision from a developer, and no
-expert's area matches it. Then first find who knows that code. Use
+expert's area matches it. Then first find who knows that code. When the comment names a
+change as the probable cause, needinfo the author of that change, found as the commit
+author paragraph above says, not another developer of the area. Use
 `mcp__mozilla_vcs__file_history` or `mcp__mozilla_vcs__get_commit_info` on the code at
 fault. `mcp__searchfox__get_blame` can point to the change, but only the `mozilla_vcs`
 tools give an email that the needinfo check accepts. If that developer is on the bug or
