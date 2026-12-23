@@ -337,6 +337,11 @@ this applies when an expert leads the analysis.
 In all other cases with no move and no matching expert, needinfo only the reporter or
 someone who confirmed the bug. Do this only when the comment asks them for something.
 
+When the comment says that facts are missing that only the reporter can give, and those
+facts decide the cause, ask for them under "Next steps" and needinfo the reporter. This
+also applies on a move and when you needinfo a developer, but not when an expert leads
+the analysis.
+
 ## Analyzed
 
 When the bug looks fixable (the root cause is clear, or the data is enough to start an
